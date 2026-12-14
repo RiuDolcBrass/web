@@ -605,7 +605,8 @@ function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));$("#cdD")
 tick();setInterval(tick,1000);
 let saved=null;try{saved=localStorage.getItem("rdb-lang")}catch(e){}
 const nl=(navigator.language||"es").slice(0,2);
-setL(saved||(T[nl]?nl:"es"));
+const qp=new URLSearchParams(location.search).get("lang"),hd=/\.com$/.test(location.hostname)?"en":/\.es$/.test(location.hostname)?"es":null;
+setL(T[qp]?qp:saved||hd||(T[nl]?nl:"es"));
 }
 </script>
 </body>
