@@ -432,6 +432,7 @@ footer img{height:44px;width:auto}
 #pl.on .eq i:nth-child(2){animation-delay:-.3s}#pl.on .eq i:nth-child(3){animation-delay:-.6s}
 @keyframes eq{from{height:20%}to{height:100%}}
 @media(max-width:700px){#pl{padding:5px;gap:4px}#pl .tx,#pl .bar{display:none}#pl #pn{display:grid;width:40px;height:40px}#pl.show{padding-right:14px}#pl.show .tx{display:block;animation:plin .35s ease-out}#pl.show .tx b{max-width:calc(100vw - 150px)}#pl .eq{position:absolute;right:-4px;top:-4px;width:16px;height:12px;background:var(--ink);padding:2px;border-radius:4px}}
+#pl.wait{cursor:pointer}#pl.wait #pp{animation:plw 1.6s ease-out infinite}@keyframes plw{0%{box-shadow:0 0 0 0 rgba(200,16,46,.75)}100%{box-shadow:0 0 0 16px rgba(200,16,46,0)}}#pl.wait .tx small{opacity:1;color:#ffd5db;font-weight:700}
 #pl .bar{position:absolute;left:22px;right:22px;bottom:0;height:2px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
 #pl .bar span{display:block;height:100%;width:0;background:var(--red)}
 </style>
@@ -589,11 +590,13 @@ const TR=[["sheba","The Arrival of the Queen of Sheeba"],["casbah","Casbah of Te
 const au=$("#au"),pl=$("#pl");let TI=Math.floor(Math.random()*TR.length),MUTED=false;try{MUTED=sessionStorage.getItem("rdb-mute")==="1"}catch(e){}
 function loadT(i){TI=(i+TR.length)%TR.length;au.src="audio/"+TR[TI][0]+".mp3";$("#plt").textContent=TR[TI][1]}
 function ui(){const on=!au.paused;pl.classList.toggle("on",on);$("#ppi").innerHTML=on?'<path d="M2 1h4v16H2zM10 1h4v16h-4z" fill="#fff"/>':'<path d="M2 1l13 8-13 8z" fill="#fff"/>';$("#pp").setAttribute("aria-label",on?"Pause":"Play")}
-function play(){au.volume=.55;const p=au.play();if(p)p.catch(()=>{});}
+const TAP=matchMedia("(pointer:coarse)").matches?{es:"Toca aquí para escuchar",ca:"Toca aquí per escoltar",en:"Tap here to listen",sq:"Prek këtu për të dëgjuar"}:{es:"Haz clic para escuchar",ca:"Fes clic per escoltar",en:"Click to listen",sq:"Kliko për të dëgjuar"};
+function waitUI(on){pl.classList.toggle("wait",on);if(on){pl.classList.add("show");$("#plk").textContent=TAP[L]||TAP.en}else{$("#plk").textContent="Live Session · RiuDolç Brass"}}
+function play(){au.volume=.55;const p=au.play();if(p)p.then(()=>waitUI(false)).catch(()=>{if(!MUTED)waitUI(true)});}
 loadT(TI);
 $("#pp").addEventListener("click",e=>{e.stopPropagation();if(au.paused){MUTED=false;play()}else{au.pause();MUTED=true}try{sessionStorage.setItem("rdb-mute",MUTED?"1":"0")}catch(e){}});
 $("#pn").addEventListener("click",e=>{e.stopPropagation();loadT(TI+1);MUTED=false;play()});
-let SHT;function peek(){pl.classList.add("show");clearTimeout(SHT);SHT=setTimeout(()=>pl.classList.remove("show"),6000)}au.addEventListener("playing",peek);pl.addEventListener("click",e=>{if(!e.target.closest("button"))peek()});au.addEventListener("play",ui);au.addEventListener("pause",ui);au.addEventListener("ended",()=>{loadT(TI+1);play()});
+let SHT;function peek(){pl.classList.add("show");clearTimeout(SHT);SHT=setTimeout(()=>pl.classList.remove("show"),6000)}au.addEventListener("playing",()=>{waitUI(false);peek()});pl.addEventListener("click",e=>{if(e.target.closest("button"))return;if(pl.classList.contains("wait")){MUTED=false;play()}else peek()});au.addEventListener("play",ui);au.addEventListener("pause",ui);au.addEventListener("ended",()=>{loadT(TI+1);play()});
 au.addEventListener("timeupdate",()=>{$("#plb").style.width=(au.currentTime/(au.duration||1)*100)+"%"});
 if(!MUTED){play();const EV=["pointerdown","touchend","click","keydown","scroll","wheel"],first=e=>{if(MUTED||!au.paused){EV.forEach(v=>removeEventListener(v,first,true));return}if(e.target&&e.target.closest&&e.target.closest("#pl,#vg"))return;play()};EV.forEach(v=>addEventListener(v,first,{capture:true,passive:true}))}
 $("#vg").addEventListener("click",()=>{if(!au.paused){au.pause()}},true);
@@ -601,7 +604,7 @@ $("#vg").addEventListener("click",()=>{if(!au.paused){au.pause()}},true);
 
 const W1=["Festival Internacional de Música de Deià", "Menorca Brass International Festival", "Voramar Jazz Festival", "Palma Primavera", "Música de Cambra de Manacor", "Da Capo a Fine · Sóller", "Estiu Cultural · Polop de la Marina"],W2=["University of Northern Colorado", "Denver School of Science and Technology", "Brues Alehouse · Pueblo", "El Pueblo History Museum", "Conservatori Superior de les Illes Balears", "Atelie Concert Hall · Prishtina", "Cinema Agimi · Tirana"];const wm=a=>{const s=a.map(x=>`<span>${x}</span><i>●</i>`).join("");return s+s};$("#w1").innerHTML=wm(W1);$("#w2").innerHTML=wm(W2);
 
-const PKF={ca:"Dossier_CA",es:"Dosier_ES",en:"Press_Kit_EN",sq:"Dosje_SQ"};function setL(l){if(!T[l])return;L=l;try{document.getElementById("pkb").href="docs/RiuDolc_Brass_"+PKF[l]+".pdf"}catch(e){}try{localStorage.setItem("rdb-lang",l)}catch(e){}render()}
+const PKF={ca:"Dossier_CA",es:"Dosier_ES",en:"Press_Kit_EN",sq:"Dosje_SQ"};function setL(l){if(!T[l])return;L=l;try{document.getElementById("pkb").href="docs/RiuDolc_Brass_"+PKF[l]+".pdf"}catch(e){}try{if(pl.classList.contains("wait"))$("#plk").textContent=TAP[l]}catch(e){}try{localStorage.setItem("rdb-lang",l)}catch(e){}render()}
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setL(b.dataset.l)});
 $("#yrs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){YEAR=b.dataset.y;agenda()}});
 $("#more").addEventListener("click",()=>{MORE=true;agenda()});
