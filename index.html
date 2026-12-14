@@ -41,6 +41,13 @@ nav ul a:hover{color:#ffb3bf}
 .lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .lang button:focus-visible{outline:2px solid #fff}
 @media(max-width:1180px){nav ul{display:none}.lang{margin-left:auto}}
+.pkb{display:flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;flex:none;transition:background .2s,color .2s,border-color .2s}
+.pkb:hover,.pkb:focus-visible{background:#fff;color:var(--ink);border-color:#fff}
+@media(max-width:1180px){.pkb{margin-left:auto}.lang{margin-left:0!important}}
+@media(max-width:520px){nav .in{gap:7px}nav .lg img{height:38px}.pkb{height:34px;padding:0 10px;font-size:12.5px;gap:5px}.lang button{min-width:30px;height:32px;font-size:12px}.burg{width:42px;height:42px}}
+.pkb em{display:none;font-style:normal}
+@media(max-width:375px){nav .in{gap:5px;padding:10px 12px}nav .lg img{height:32px}.lang button{min-width:26px!important;font-size:11.5px}.pkb{padding:0 8px!important}}
+@media(max-width:430px){.pkb span{display:none}.pkb em{display:inline}.lang button{min-width:28px}.pkb{padding:0 9px}}
 .burg{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none}
 .burg span{display:block;width:20px;height:2px;background:#fff;box-shadow:0 -6px 0 #fff,0 6px 0 #fff;transition:.3s}
 .burg[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}.burg[aria-expanded=true] span::after{content:"";display:block;width:20px;height:2px;background:#fff;transform:rotate(90deg)}
@@ -70,6 +77,7 @@ nav ul a:hover{color:#ffb3bf}
 <li><a href="#agenda" data-i="n_agenda">Agenda</a></li>
 <li><a href="#contact" data-i="n_contact">Contacto</a></li>
 </ul>
+<a class="pkb" id="pkb" href="docs/RiuDolc_Brass_Dosier_ES.pdf" target="_blank" download><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 14h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="n_press">Dosier</span><em>PDF</em></a>
 <div class="lang" role="group" aria-label="Idioma / Language">
 <button data-l="ca" aria-pressed="false" title="Català">CA</button>
 <button data-l="es" aria-pressed="true" title="Español">ES</button>
@@ -593,7 +601,7 @@ $("#vg").addEventListener("click",()=>{if(!au.paused){au.pause()}},true);
 
 const W1=["Festival Internacional de Música de Deià", "Menorca Brass International Festival", "Voramar Jazz Festival", "Palma Primavera", "Música de Cambra de Manacor", "Da Capo a Fine · Sóller", "Estiu Cultural · Polop de la Marina"],W2=["University of Northern Colorado", "Denver School of Science and Technology", "Brues Alehouse · Pueblo", "El Pueblo History Museum", "Conservatori Superior de les Illes Balears", "Atelie Concert Hall · Prishtina", "Cinema Agimi · Tirana"];const wm=a=>{const s=a.map(x=>`<span>${x}</span><i>●</i>`).join("");return s+s};$("#w1").innerHTML=wm(W1);$("#w2").innerHTML=wm(W2);
 
-function setL(l){if(!T[l])return;L=l;try{localStorage.setItem("rdb-lang",l)}catch(e){}render()}
+const PKF={ca:"Dossier_CA",es:"Dosier_ES",en:"Press_Kit_EN",sq:"Dosje_SQ"};function setL(l){if(!T[l])return;L=l;try{document.getElementById("pkb").href="docs/RiuDolc_Brass_"+PKF[l]+".pdf"}catch(e){}try{localStorage.setItem("rdb-lang",l)}catch(e){}render()}
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setL(b.dataset.l)});
 $("#yrs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){YEAR=b.dataset.y;agenda()}});
 $("#more").addEventListener("click",()=>{MORE=true;agenda()});
