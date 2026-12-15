@@ -78,8 +78,8 @@ nav ul a:hover{color:#ffb3bf}
 <a class="lg" href="#top" aria-label="RiuDolç Brass"><img src="img/logo-dark.png" alt="RiuDolç Brass" width="120" height="48"></a>
 <ul>
 <li><a href="#tour" data-i="n_tour">Season 2027</a></li>
-<li><a href="#quintet" data-i="n_quintet">El quinteto</a></li>
 <li><a href="#videos" data-i="n_videos">Vídeos</a></li>
+<li><a href="#quintet" data-i="n_quintet">El quinteto</a></li>
 <li><a href="#years" data-i="n_years">Fotos</a></li>
 <li><a href="#bio" data-i="n_bio">Biografía</a></li>
 <li><a href="#formats" data-i="n_formats">Formatos</a></li>
@@ -192,32 +192,6 @@ nav ul a:hover{color:#ffb3bf}
 </div>
 </div></section>
 
-<style>
-#quintet{background:var(--studio);color:var(--ink)}
-#quintet .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
-#quintet p.l{max-width:44ch;margin:0;color:#4b4442;font-size:18px}
-.mem{display:flex;gap:10px;height:clamp(440px,66vh,640px)}
-.mem button{all:unset;cursor:pointer;position:relative;flex:1 1 0;overflow:hidden;border-radius:18px;background:#e3e2e0;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
-.mem:hover button,.mem:focus-within button{flex-grow:.8}
-.mem button:hover,.mem button:focus-visible,.mem button.on{flex-grow:3.2}
-.mem .ph{position:absolute;inset:0}
-.mem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .5s,transform .8s}
-.mem img+img{opacity:0}
-.mem button:hover img+img,.mem button:focus-visible img+img,.mem button[aria-pressed=true] img+img{opacity:1}
-.mem .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 20px;background:linear-gradient(180deg,transparent,rgba(21,17,18,.82));color:#fff}
-.mem h3 em{font-style:normal}.mem h3{font-size:clamp(17px,1.6vw,24px);font-stretch:100%;font-weight:800;line-height:1.1;white-space:nowrap}
-.mem span{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
-.mem button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-@media(max-width:860px){.mem{height:clamp(360px,60vh,520px);gap:5px}.mem button,.mem:hover button,.mem:focus-within button,.mem button:hover,.mem button:focus-visible{flex:1 1 0;width:auto;border-radius:12px}.mem button[aria-pressed=true]{flex-grow:2.8!important}.mem .cap{padding:10px 6px 12px}.mem h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mem button:not([aria-pressed=true]) h3 em{display:none}.mem button[aria-pressed=true] h3{white-space:normal}.mem span{font-size:10px;padding:2px 6px;margin-top:4px}.mem button:not([aria-pressed=true]) .cap span{display:none}.mem button[aria-pressed=true] h3{font-size:15px}}
-.tip{margin-top:20px;font-size:14px;color:#5d5552}
-
-</style>
-<section id="quintet" class="band"><div class="in">
-<div class="top"><div><span class="k" data-i="q_k">El quinteto</span><h2 data-i="q_h">Cinco voces,<br>un solo sonido</h2></div>
-<p class="l" data-i="q_p">Dos trompetas, trompa, trombón y tuba: la misma estructura desde el primer concierto. Doce años de escenario es lo que se oye.</p></div>
-<div class="mem" id="mem"></div>
-<p class="tip" data-i="q_tip">Pasa el ratón o toca una foto para cambiar de traje.</p>
-</div></section>
 
 <style>
 #videos{background:var(--ink);color:#fff}
@@ -244,6 +218,33 @@ nav ul a:hover{color:#ffb3bf}
 <a class="btn" href="https://www.youtube.com/channel/UC9A3cRB05OrMLpJD7b5UBEQ" target="_blank" rel="noopener"><span data-i="v_yt">Nuestro canal de YouTube</span> →</a>
 <a class="btn w" href="https://www.instagram.com/riudolcbrass/" target="_blank" rel="noopener">Instagram @riudolcbrass →</a>
 </div>
+</div></section>
+
+<style>
+#quintet{background:var(--studio);color:var(--ink)}
+#quintet .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+#quintet p.l{max-width:44ch;margin:0;color:#4b4442;font-size:18px}
+.mem{display:flex;gap:10px;height:clamp(440px,66vh,640px)}
+.mem button{all:unset;cursor:pointer;position:relative;flex:1 1 0;overflow:hidden;border-radius:18px;background:#e3e2e0;transition:flex-grow .6s cubic-bezier(.2,.7,.2,1)}
+.mem:hover button,.mem:focus-within button{flex-grow:.8}
+.mem button:hover,.mem button:focus-visible,.mem button.on{flex-grow:3.2}
+.mem .ph{position:absolute;inset:0}
+.mem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .5s,transform .8s}
+.mem img+img{opacity:0}
+.mem button:hover img+img,.mem button:focus-visible img+img,.mem button[aria-pressed=true] img+img{opacity:1}
+.mem .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 20px;background:linear-gradient(180deg,transparent,rgba(21,17,18,.82));color:#fff}
+.mem h3 em{font-style:normal}.mem h3{font-size:clamp(17px,1.6vw,24px);font-stretch:100%;font-weight:800;line-height:1.1;white-space:nowrap}
+.mem span{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.mem button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:860px){.mem{height:clamp(360px,60vh,520px);gap:5px}.mem button,.mem:hover button,.mem:focus-within button,.mem button:hover,.mem button:focus-visible{flex:1 1 0;width:auto;border-radius:12px}.mem button[aria-pressed=true]{flex-grow:2.8!important}.mem .cap{padding:10px 6px 12px}.mem h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mem button:not([aria-pressed=true]) h3 em{display:none}.mem button[aria-pressed=true] h3{white-space:normal}.mem span{font-size:10px;padding:2px 6px;margin-top:4px}.mem button:not([aria-pressed=true]) .cap span{display:none}.mem button[aria-pressed=true] h3{font-size:15px}}
+.tip{margin-top:20px;font-size:14px;color:#5d5552}
+
+</style>
+<section id="quintet" class="band"><div class="in">
+<div class="top"><div><span class="k" data-i="q_k">El quinteto</span><h2 data-i="q_h">Cinco voces,<br>un solo sonido</h2></div>
+<p class="l" data-i="q_p">Dos trompetas, trompa, trombón y tuba: la misma estructura desde el primer concierto. Doce años de escenario es lo que se oye.</p></div>
+<div class="mem" id="mem"></div>
+<p class="tip" data-i="q_tip">Pasa el ratón o toca una foto para cambiar de traje.</p>
 </div></section>
 
 <style>
@@ -555,7 +556,7 @@ $("#more").hidden=!cut;$("#more").textContent=t.more;
 $("#ag").innerHTML=rows.map(a=>{const up=a[0]>=td;return `<li class="${up?"up":""}"><time datetime="${a[0]}">${fmt(a[0])}</time><b>${esc(a[1])}${up?` · ${t.soon}`:""}</b><span>${a[2]==="rec"?t.rec:esc(a[2])}</span></li>`}).join("");
 }
 
-const MENU=[["tour","n_tour","Allegro vivace","y22b"],["quintet","n_quintet","Tutti","group"],["videos","n_videos","Play","y25c"],["years","n_years","Da capo","p-banda23"],["bio","n_bio","Andante","y20a"],["formats","n_formats","Ad libitum","y24b"],["agenda","n_agenda","Tempo di marcia","y21a"],["press","n_press","Fermata","pk-cover"],["contact","n_contact","Coda","z23s"]];
+const MENU=[["tour","n_tour","Allegro vivace","y22b"],["videos","n_videos","Play","y25c"],["quintet","n_quintet","Tutti","group"],["years","n_years","Da capo","p-banda23"],["bio","n_bio","Andante","y20a"],["formats","n_formats","Ad libitum","y24b"],["agenda","n_agenda","Tempo di marcia","y21a"],["press","n_press","Fermata","pk-cover"],["contact","n_contact","Coda","z23s"]];
 const ov=$("#ov"),burg=$("#burg");
 function menu(){const t=T[L];$("#ovl").innerHTML=MENU.map(([id,k,tm,img])=>`<li><a href="#${id}" data-img="${img}"><i>${tm}</i>${t[k]}</a></li>`).join("")}
 function setMenu(o){ov.classList.toggle("on",o);burg.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":"";if(o)nav.classList.add("s");else onS()}
