@@ -2,3 +2,7 @@ https://riudolcbrass.pages.dev/*
   X-Robots-Tag: noindex
 https://:hash.riudolcbrass.pages.dev/*
   X-Robots-Tag: noindex
+
+/c0adf5af44e28/*
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
