@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>relay</title><body>enviando…<script>
-(async()=>{const fs=new URLSearchParams(location.search).get('f').split(',');const out=[];
-for(const f of fs){const b=await fetch(f).then(r=>r.blob());out.push({name:f,blob:b});}
-window.opener.postMessage({relay:out},'*');document.body.textContent='ok';setTimeout(()=>close(),1500)})();
-</script>
